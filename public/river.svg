@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#99d5ff"/><stop offset=".55" stop-color="#effaff"/></linearGradient>
+<g id="tree"><path fill="#399b79" d="M-30 -55Q-22 -121 0 -118T30 -55Q46 -15 0 -15T-30 -55"/><path stroke="#275d56" stroke-width="4" fill="none" d="M0 0V-80M0 -43L-14 -58M0 -60L11 -71"/></g>
+<g id="cloud" fill="white"><ellipse rx="68" ry="9"/><circle cy="-12" r="20"/><circle cx="22" cy="-5" r="14"/><circle cx="-22" cy="-5" r="12"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H600V300H0z"/>
+<circle cx="425" cy="57" r="32" fill="#fff4bd"/>
+<use href="#cloud" transform="translate(217 73) scale(.81)"/><use href="#cloud" transform="translate(525 48) scale(.65)"/>
+<path fill="#abd4e4" d="M0 90Q76 63 153 114Q246 54 353 120Q430 85 492 113L600 78V163H0"/>
+<path fill="#81b6d7" d="M0 150V104H55V84H78V122H118V96H145V130H175V112H196V134H235V94H255V124H271V107H289V145H354V111H378V129H460V98H487V124H520V91H548V150"/>
+<path fill="#79bfac" d="M0 140Q78 110 150 139Q282 117 369 143Q521 107 600 129V171H0"/>
+<path fill="#78c9ef" d="M0 154H600V300H0z"/>
+<g fill="none" stroke="#fff" stroke-width="4"><path d="M194 154V98Q256 175 323 98V154M323 98Q365 151 426 150M194 98Q160 141 89 147M0 146H600"/><path opacity=".75" stroke-linecap="round" d="M54 179h46m32 9h72m-198 28h101m158-45h54m-140 43h35M56 244h91"/></g>
+<path fill="#a2da82" d="M0 300Q80 249 241 222T392 184Q368 169 600 153V300"/>
+<path fill="#ffe4b4" d="M177 300C220 245 522 223 434 190Q411 178 528 169Q442 180 463 189C560 229 349 246 308 300"/>
+<use href="#tree" transform="translate(386 205) scale(.49)"/><use href="#tree" transform="translate(532 208) scale(.92)"/><use href="#tree" transform="translate(584 226) scale(1.55)"/><use href="#tree" transform="translate(108 294) scale(.95)"/><use href="#tree" transform="translate(33 307) scale(1.6)"/>
+<path fill="#54b67a" d="M0 266Q48 232 72 282Q131 258 165 300H0M400 300Q439 258 490 273Q502 228 546 251Q575 213 600 239V300"/>
+<path fill="none" stroke="#426c8c" stroke-linecap="round" stroke-width="3" d="M308 49q9 0 13 7q5-8 14-8m12-18q7 0 10 5q4-6 9-6"/>
+<g fill="#fff6c6"><circle cx="481" cy="284" r="4"/><circle cx="503" cy="268" r="4"/><circle cx="577" cy="264" r="4"/><circle cx="139" cy="286" r="4"/><circle cx="80" cy="276" r="4"/><circle cx="520" cy="292" r="4"/><circle cx="602" cy="245" r="4"/><circle cx="366" cy="219" r="4"/><circle cx="351" cy="222" r="4"/></g></svg>
