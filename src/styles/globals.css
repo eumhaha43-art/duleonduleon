@@ -221,3 +221,66 @@ nav a[aria-current] svg {
   outline: 3px solid var(--brand);
   outline-offset: 1px;
 }
+.status-bar {
+  display: none;
+}
+@media (min-width: 600px) and (min-height: 480px) {
+  body {
+    display: grid;
+    place-items: center;
+    max-width: none;
+    background: transparent;
+  }
+  .device {
+    display: grid;
+    grid-template-rows: 49px minmax(0, 1fr) auto;
+    width: 414px;
+    height: 868px;
+    zoom: min(1, tan(atan2(100dvh, 928px)));
+    background: white;
+    border: 10px solid #111317;
+    border-radius: 58px;
+    overflow: hidden;
+    box-shadow: 0 0 0 2px #747983, 0 0 0 4px #292d34,
+      0 24px 52px -12px #1e324953;
+  }
+  .status-bar {
+    display: grid;
+    grid-template-columns: 1fr 118px 1fr;
+    place-items: center;
+    color: #111317;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .camera {
+    width: 100%;
+    height: 33px;
+    background: #090a0c;
+    border-radius: 30px;
+  }
+  .indicators {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  main {
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding: 12px 22px 24px;
+  }
+  nav {
+    position: relative;
+    padding-bottom: 29px;
+  }
+  nav::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 132px;
+    height: 5px;
+    border-radius: 8px;
+    background: #111317;
+  }
+}

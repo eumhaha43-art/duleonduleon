@@ -12,7 +12,7 @@ export default function CourseCard({
   const { ids, toggle } = useSaved();
   const saved = ids.includes(course.id);
   return (
-    <article className="card">
+    <article className="card" id={course.id}>
       {featured && (
         <div className="landscape">
           <span>

@@ -1,5 +1,6 @@
 import localFont from "next/font/local";
 import BottomNav from "@/layouts/BottomNav";
+import { BatteryFull, Signal, Wifi } from "lucide-react";
 import { SavedProvider } from "@/state/Saved";
 import "@/styles/globals.css";
 const font = localFont({
@@ -16,8 +17,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
     <html lang="ko">
       <body className={font.className}>
         <SavedProvider>
-          <main>{children}</main>
-          <BottomNav />
+          <div className="device">
+            <div className="status-bar" aria-hidden="true">
+              <span>9:41</span>
+              <div className="camera" />
+              <div className="indicators">
+                <Signal size={17} />
+                <Wifi size={16} />
+                <BatteryFull size={21} />
+              </div>
+            </div>
+            <main>{children}</main>
+            <BottomNav />
+          </div>
         </SavedProvider>
       </body>
     </html>
