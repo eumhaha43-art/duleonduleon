@@ -1,5 +1,8 @@
-import { walks } from "@/data/common/walk";
+"use client";
+import { useSaved } from "@/state/Saved";
+import { walks as samples } from "@/data/common/walk";
 export default function Summary() {
+  const walks = [...useSaved().memories, ...samples];
   const km = walks.reduce((sum, w) => sum + w.course.km, 0);
   const minutes = walks.reduce((sum, w) => sum + w.course.minutes, 0);
   return (
