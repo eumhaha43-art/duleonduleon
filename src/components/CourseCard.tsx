@@ -1,7 +1,8 @@
-"use client";
-import { Bookmark, Clock3, Route, MapPin } from "lucide-react";
+import Link from "next/link";
+import { paths } from "@/routes/paths";
+import { Clock3, Route, MapPin } from "lucide-react";
 import type { Course } from "@/types/walk";
-import { useSaved } from "@/state/Saved";
+import BookmarkButton from "@/components/BookmarkButton";
 export default function CourseCard({
   course,
   featured = false,
@@ -9,8 +10,6 @@ export default function CourseCard({
   course: Course;
   featured?: boolean;
 }) {
-  const { ids, toggle } = useSaved();
-  const saved = ids.includes(course.id);
   return (
     <article className="card" id={course.id}>
       {featured && (
@@ -22,20 +21,19 @@ export default function CourseCard({
         </div>
       )}
       <div className="details">
-        <button
-          aria-label={course.name + " 저장"}
-          aria-pressed={saved}
-          onClick={() => toggle(course.id)}
+        <BookmarkButton course={course} />
+        <Link
+          className="course-link"
+          href={{ pathname: paths.home, query: { course: course.id } }}
         >
-          <Bookmark fill={saved ? "currentColor" : "none"} />
-        </button>
-        {!featured && <small>{course.area}</small>}
-        <h3>{course.name}</h3>
-        <div className="meta">
-          <Route />
-          {course.km}km <Clock3 />
-          {course.minutes}분 <em>{course.category}</em>
-        </div>
+          {!featured && <small>{course.area}</small>}
+          <h3>{course.name}</h3>
+          <div className="meta">
+            <Route />
+            {course.km}km <Clock3 />
+            {course.minutes}분 <em>{course.category}</em>
+          </div>
+        </Link>
       </div>
     </article>
   );

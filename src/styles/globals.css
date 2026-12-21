@@ -119,16 +119,18 @@ h3 {
 button {
   cursor: pointer;
 }
-.details button {
-  float: right;
+.bookmark {
   color: #647990;
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
+}
+.details .bookmark {
+  float: right;
   margin: -6px -10px 0 0;
 }
-.details button[aria-pressed="true"] {
+.bookmark[aria-pressed="true"] {
   color: var(--brand);
 }
 .meta,
@@ -284,3 +286,4 @@ nav a[aria-current] svg {
     background: #111317;
   }
 }
+.course-link {display:block;}

@@ -1,4 +1,8 @@
 "use client";
+import CourseDetail from "@/components/CourseDetail";
+import { Suspense } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { courses } from "@/data/common/walk";
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
@@ -25,16 +29,45 @@ import { useSaved } from "@/state/Saved";
 import type { Course, Memory } from "@/types/walk";
 import s from "@/styles/home.module.css";
 import WalkMap from "@/components/WalkMap";
+import CourseRail from "@/components/CourseRail";
+import BookmarkButton from "@/components/BookmarkButton";
 
 type Step = "home" | "map" | "plan" | "preview" | "walk" | "finish";
 
 export default function Home() {
+  return (
+    <Suspense>
+      <Entry />
+    </Suspense>
+  );
+}
+function Entry() {
+  const params = useSearchParams();
+  const initial = courses.find((c) => c.id === params.get("course"));
+  return (
+    <HomeFlow
+      key={initial?.id ?? params.get("view") ?? "home"}
+      initial={initial}
+      showMap={params.get("view") === "map"}
+    />
+  );
+}
+function HomeFlow({
+  initial,
+  showMap,
+}: {
+  initial?: Course;
+  showMap: boolean;
+}) {
+  const router = useRouter();
   const { memories, remember } = useSaved();
-  const [step, setStep] = useState<Step>("home");
+  const [step, setStep] = useState<Step>(
+    initial ? "preview" : showMap ? "map" : "home",
+  );
   const [startedAt, setStartedAt] = useState(0);
   const [minutes, setMinutes] = useState(15);
   const [mood, setMood] = useState(0);
-  const [course, setCourse] = useState<Course>(recommendations[0]);
+  const [course, setCourse] = useState<Course>(initial ?? recommendations[0]);
   const [kind, setKind] = useState<Memory["kind"]>("동네 산책");
   const [filter, setFilter] = useState("전체");
   const [selected, setSelected] = useState(0);
@@ -50,6 +83,10 @@ export default function Home() {
   );
   const current = items[selected] ?? items[0];
   function go(next: Step) {
+    if (initial && next === "home") {
+      router.back();
+      return;
+    }
     setStep(next);
     setSelected(0);
     setFilter("전체");
@@ -58,7 +95,9 @@ export default function Home() {
     root.current?.focus({ preventScroll: true });
   }
   const [reason, setReason] = useState("");
+  const [previewFrom, setPreviewFrom] = useState<"home" | "plan">("home");
   function choose(c: Course, why = "") {
+    setPreviewFrom(step === "plan" ? "plan" : "home");
     setReason(why);
     setCourse(c);
     setMinutes(c.minutes);
@@ -100,6 +139,10 @@ export default function Home() {
     setPhoto("");
     setKind("동네 산책");
     setError("");
+    if (initial) {
+      router.replace("/?view=map");
+      return;
+    }
     go("map");
   }
   return (
@@ -153,7 +196,7 @@ export default function Home() {
                   : step === "walk"
                     ? "preview"
                     : step === "preview"
-                      ? "plan"
+                      ? previewFrom
                       : "home",
               )
             }
@@ -179,7 +222,7 @@ export default function Home() {
         )}
         {step === "plan" && (
           <>
-            <h1>어떤 산책이 필요해요?</h1>
+            <h1>어떤 산책이 필요하세요?</h1>
             <div className={s.options}>
               {moods.map((m, i) => (
                 <button
@@ -213,16 +256,7 @@ export default function Home() {
             </button>
           </>
         )}
-        {step === "preview" && (
-          <>
-            <div className={s.brand}>추천 산책길</div>
-            <h1>{course.name}</h1>
-            <p>
-              {course.area} · {course.km}km · 약 {course.minutes}분
-            </p>
-          </>
-        )}
-        {step !== "plan" && step !== "finish" && (
+        {(home || map || step === "walk") && (
           <WalkMap
             items={home || map ? items : []}
             selected={selected}
@@ -230,7 +264,7 @@ export default function Home() {
               if (home) go("map");
               setSelected(i);
             }}
-            course={step === "preview" ? course : undefined}
+
             walking={step === "walk"}
           />
         )}
@@ -279,9 +313,7 @@ export default function Home() {
         )}
         {step === "preview" && (
           <>
-            <p>
-              {reason || recommendations.find((c) => c.id === course.id)?.note}
-            </p>
+            <CourseDetail course={course} reason={reason} />
             <button
               className={s.find}
               onClick={() => {
@@ -503,7 +535,6 @@ function Mission() {
 }
 function Recommendations({ choose }: { choose: (c: Course) => void }) {
   const [minutes, setMinutes] = useState(15);
-  const { ids, toggle } = useSaved();
   return (
     <div className={s.list}>
       <h2>지금 걷기 좋은 코스</h2>
@@ -519,7 +550,7 @@ function Recommendations({ choose }: { choose: (c: Course) => void }) {
         ))}
         <Link href={paths.explore}>전체</Link>
       </div>
-      <div className={s.rail} key={minutes} aria-label="추천 코스" role="group">
+      <CourseRail key={minutes}>
         {recommendations
           .filter((c) => c.minutes === minutes)
           .map((c) => (
@@ -536,14 +567,10 @@ function Recommendations({ choose }: { choose: (c: Course) => void }) {
                 </div>
                 <div className={s.points}>발견 포인트 {c.points}개</div>
               </button>
-              <button
-                aria-label={c.name + " 저장"}
-                aria-pressed={ids.includes(c.id)}
-                onClick={() => toggle(c.id)}
-              />
+              <BookmarkButton course={c} />
             </article>
           ))}
-      </div>
+      </CourseRail>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import type { Memory, Course } from "@/types/walk";
+import type { Memory } from "@/types/walk";
 import s from "@/styles/home.module.css";
 
 const slots = [
@@ -13,16 +13,16 @@ const loop =
   "M300 800 C263 655 110 641 126 472 S195 305 350 207 S530 165 705 201 S907 26 1103 190 S1241 330 1280 485 C1150 590 1280 692 1050 736 S965 916 712 813 S480 890 300 800Z";
 
 export default function WalkMap({
-  items,
-  selected,
+  items = [],
+  selected = 0,
   select,
-  course,
+
   walking = false,
 }: {
-  items: Memory[];
-  selected: number;
-  select: (i: number) => void;
-  course?: Course;
+  items?: Memory[];
+  selected?: number;
+  select?: (i: number) => void;
+
   walking?: boolean;
 }) {
   const start = Math.floor(selected / slots.length) * slots.length;
@@ -71,16 +71,11 @@ export default function WalkMap({
           className={s.pin}
           style={{ left: slots[i][0] + "%", top: slots[i][1] + "%" }}
           aria-label={m.caption + " 기록 보기"}
-          onClick={() => select(start + i)}
+          onClick={() => select?.(start + i)}
         >
           <Image unoptimized src={m.photo} alt="" width={48} height={48} />
         </button>
       ))}
-      {course && (
-        <span>
-          {course.minutes}분 · {course.km}km
-        </span>
-      )}
     </div>
   );
 }
